@@ -83,32 +83,33 @@ function seleccionar(objeto) {
 }
 
 objetos.forEach((objeto) => {
-  objeto.addEventListener("click", () => seleccionar(objeto));
-  objeto.addEventListener("mouseenter", () => {
-    objeto.setAttribute("data-escala-original", objeto.getAttribute("scale").x);
-    const s = objeto.getAttribute("scale").x * 1.045;
-    objeto.setAttribute("scale", `${s} ${s} ${s}`);
+  const modelo = objeto.querySelector("a-gltf-model.modelo-seleccionable");
+  if (!modelo) return;
+
+  modelo.addEventListener("click", () => seleccionar(objeto));
+
+  modelo.addEventListener("mouseenter", () => {
+    const escala = objeto.getAttribute("scale");
+    objeto.setAttribute("data-escala-original", `${escala.x} ${escala.y} ${escala.z}`);
+    objeto.setAttribute("scale", `${escala.x * 1.045} ${escala.y * 1.045} ${escala.z * 1.045}`);
   });
-  objeto.addEventListener("mouseleave", () => {
-    const s = objeto.getAttribute("data-escala-original");
-    if (s) objeto.setAttribute("scale", `${s} ${s} ${s}`);
+
+  modelo.addEventListener("mouseleave", () => {
+    const escala = objeto.getAttribute("data-escala-original");
+    if (escala) objeto.setAttribute("scale", escala);
   });
 });
 
-function dispararControlador(controlador) {
-  const componente = controlador.components.raycaster;
-  if (!componente || !componente.intersectedEls.length) return;
-  const objetivo = componente.intersectedEls[0].closest(".objeto-museo");
-  seleccionar(objetivo);
-  const control = componente.intersectedEls[0].closest(".control-museo");
-  if (control && control.id === "botonSilencioVR") cambiarSilencio();
-  if (control && control.id === "botonReiniciarVR") reiniciarMuseo();
+const superficieReinicio = document.querySelector("#botonReiniciarVR .control-museo");
+const superficieSilencio = document.querySelector("#botonSilencioVR .control-museo");
+
+if (superficieReinicio) {
+  superficieReinicio.addEventListener("click", reiniciarMuseo);
 }
 
-["#manoDerecha", "#manoIzquierda"].forEach((selector) => {
-  const mano = document.querySelector(selector);
-  mano.addEventListener("triggerdown", () => dispararControlador(mano));
-});
+if (superficieSilencio) {
+  superficieSilencio.addEventListener("click", cambiarSilencio);
+}
 
 function cambiarSilencio() {
   silenciado = !silenciado;
@@ -146,8 +147,6 @@ function reiniciarMuseo() {
 botonInicio.addEventListener("click", iniciarExperiencia);
 botonSilencio.addEventListener("click", cambiarSilencio);
 botonReiniciar.addEventListener("click", reiniciarMuseo);
-document.querySelector("#botonReiniciarVR").addEventListener("click", reiniciarMuseo);
-document.querySelector("#botonSilencioVR").addEventListener("click", cambiarSilencio);
 actualizarContador();
 
 

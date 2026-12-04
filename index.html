@@ -66,17 +66,17 @@
       <a-entity position="2.45 0 -1.65"><a-cylinder radius="0.72" height="0.43" position="0 0.215 0" material="color: #765237; metalness: 0.48; roughness: 0.35"></a-cylinder><a-cylinder radius="0.76" height="0.07" position="0 0.44 0" material="color: #dfb65f; metalness: 0.72; roughness: 0.24"></a-cylinder><a-torus radius="0.68" radius-tubular="0.018" position="0 0.49 0" rotation="90 0 0" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.45"></a-torus></a-entity>
     </a-entity>
     <a-entity id="piezas">      <a-entity id="pieza1" class="objeto-museo" data-objeto="OBJETO1" data-escala="0.78 0.78 0.78" position="-2.45 0.43 -1.65" scale="0.78 0.78 0.78" rotation="0 0 0">
-        <a-gltf-model src="#modelo1" position="0 0 0"></a-gltf-model>
+        <a-gltf-model class="modelo-seleccionable" src="#modelo1" position="0 0 0"></a-gltf-model>
         <a-entity class="sonidoObjeto" sound="src: #sonido1; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
         <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
       </a-entity>
       <a-entity id="pieza2" class="objeto-museo" data-objeto="OBJETO2" data-escala="0.92 0.92 0.92" position="0 0.43 -1.65" scale="0.92 0.92 0.92" rotation="0 0 0">
-        <a-gltf-model src="#modelo2" position="0 0 0"></a-gltf-model>
+        <a-gltf-model class="modelo-seleccionable" src="#modelo2" position="0 0 0"></a-gltf-model>
         <a-entity class="sonidoObjeto" sound="src: #sonido2; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
         <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
       </a-entity>
       <a-entity id="pieza3" class="objeto-museo" data-objeto="OBJETO3" data-escala="0.92 0.92 0.92" position="2.45 0.43 -1.65" scale="0.92 0.92 0.92" rotation="0 0 0">
-        <a-gltf-model src="#modelo3" position="0 0 0"></a-gltf-model>
+        <a-gltf-model class="modelo-seleccionable" src="#modelo3" position="0 0 0"></a-gltf-model>
         <a-entity class="sonidoObjeto" sound="src: #sonido3; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
         <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
       </a-entity>
@@ -93,17 +93,17 @@ Escucha su sonido y descubre su historia." position="-3.08 0.12 0.03" align="lef
     <a-entity id="panelFinal" visible="false" position="0 1.8 -0.45">
       <a-plane width="3.3" height="1.5" material="color: #142333; transparent: true; opacity: 0.95"></a-plane>
       <a-text value="COLECCION COMPLETADA" position="0 0.32 0.02" align="center" width="3.0" color="#ffd98a"></a-text>
-      <a-entity id="botonReiniciarVR" class="control-museo" position="0 -0.36 0.04"><a-plane width="1.85" height="0.34" color="#3a5264"></a-plane><a-text value="REINICIAR" position="0 0 0.02" align="center" width="2.2" color="#ffffff"></a-text></a-entity>
+      <a-entity id="botonReiniciarVR" class="control-museo" position="0 -0.36 0.04"><a-plane class="control-museo" width="1.85" height="0.34" color="#3a5264"></a-plane><a-text value="REINICIAR" position="0 0 0.02" align="center" width="2.2" color="#ffffff"></a-text></a-entity>
     </a-entity>
-    <a-entity id="botonSilencioVR" class="control-museo" position="4.0 3.75 -2.2"><a-plane width="1.25" height="0.38" material="color: #263e50; transparent: true; opacity: 0.9"></a-plane><a-text id="textoSilencioVR" value="AUDIO: ON" position="0 0 0.02" align="center" width="1.8" color="#ffd98a"></a-text></a-entity>
+    <a-entity id="botonSilencioVR" class="control-museo" position="4.0 3.75 -2.2"><a-plane class="control-museo" width="1.25" height="0.38" material="color: #263e50; transparent: true; opacity: 0.9"></a-plane><a-text id="textoSilencioVR" value="AUDIO: ON" position="0 0 0.02" align="center" width="1.8" color="#ffd98a"></a-text></a-entity>
     <a-entity id="audioAmbiente" sound="src: #audioAmbienteArchivo; autoplay: false; loop: true; positional: false; volume: 0.24"></a-entity>
     <a-entity id="particulas"></a-entity>
     <a-entity id="rig" position="0 0 6.6">
-      <a-camera position="0 1.62 0" look-controls="pointerLockEnabled: false" wasd-controls="acceleration: 18" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .objeto-museo, .control-museo; far: 18; interval: 80"></a-camera>
-      <a-entity id="manoDerecha" laser-controls="hand: right" raycaster="objects: .objeto-museo, .control-museo; far: 18" line="color: #ffd98a; opacity: 0.85"></a-entity>
-      <a-entity id="manoIzquierda" laser-controls="hand: left" raycaster="objects: .objeto-museo, .control-museo; far: 18" line="color: #ffd98a; opacity: 0.65"></a-entity>
+      <a-camera position="0 1.62 0" look-controls="pointerLockEnabled: false" wasd-controls="acceleration: 18" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .modelo-seleccionable, .control-museo; far: 18; interval: 30"></a-camera>
+      <a-entity id="manoDerecha" laser-controls="hand: right" raycaster="objects: .modelo-seleccionable, .control-museo; far: 18; interval: 30" line="color: #ffd98a; opacity: 0.85"></a-entity>
+      <a-entity id="manoIzquierda" laser-controls="hand: left" raycaster="objects: .modelo-seleccionable, .control-museo; far: 18; interval: 30" line="color: #ffd98a; opacity: 0.65"></a-entity>
     </a-entity>
   </a-scene>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
