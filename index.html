@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#102335">
+  <meta name="description" content="Micromuseo inmersivo WebXR para Meta Quest 2 con A-Frame.">
+  <title>Museo de Navidad: Taller de los Recuerdos | WebXR</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+  <div id="capaInicio" class="capa visible">
+    <div class="tarjeta">
+      <div class="etiqueta">MICROMUSEO WEBXR</div>
+      <h1>Museo de Navidad: Taller de los Recuerdos</h1>
+      <p>Un paseo invernal entre símbolos de la Navidad</p>
+      <p class="indicacion">Ponte el Meta Quest 2, abre esta página en el navegador del visor y pulsa el botón de realidad virtual para entrar. Usa el gatillo de cualquiera de los controles para explorar las piezas.</p>
+      <button id="iniciar">Iniciar experiencia</button>
+      <span class="nota">El audio se habilita después de pulsar este botón.</span>
+    </div>
+  </div>
+  <div id="capaFinal" class="capa">
+    <div class="tarjeta">
+      <div class="etiqueta">RECORRIDO COMPLETADO</div>
+      <h2>¡Has explorado las tres piezas!</h2>
+      <p>Gracias por visitar el micromuseo. Puedes repetir el recorrido cuando quieras.</p>
+      <button id="botonReiniciar">Reiniciar recorrido</button>
+    </div>
+  </div>
+  <div class="ayuda">Apunta a una pieza y pulsa el gatillo · Botón VR para entrar al visor</div>
+  <button id="botonSilencio" class="boton-secundario">Silenciar audio</button>
+  <a-scene renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true; highRefreshRate: true" background="color: #102335" vr-mode-ui="enabled: true" webxr="optionalFeatures: local-floor, bounded-floor, hand-tracking" loading-screen="dotsColor: #ffd98a; backgroundColor: #102335">
+    <a-assets timeout="30000">
+      <a-asset-item id="modelo1" src="assets/models/arbol_navidad.glb"></a-asset-item>
+      <a-asset-item id="modelo2" src="assets/models/esfera_navidad.glb"></a-asset-item>
+      <a-asset-item id="modelo3" src="assets/models/regalo_navidad.glb"></a-asset-item>
+      <a-asset-item id="modeloParticulas" src="assets/models/snowflake.glb"></a-asset-item>
+      <audio id="audioAmbienteArchivo" src="assets/audio/musica_ambiente_navidad.wav" preload="auto" loop></audio>
+      <audio id="sonido1" src="assets/audio/campana_arbol.wav" preload="auto"></audio>
+      <audio id="sonido2" src="assets/audio/tintineo_esfera.wav" preload="auto"></audio>
+      <audio id="sonido3" src="assets/audio/campanita_regalo.wav" preload="auto"></audio>
+    </a-assets>
+    <a-entity light="type: ambient; color: #d7e9f4; intensity: 0.64"></a-entity>
+      <a-entity light="type: directional; color: #fff0d2; intensity: 0.82" position="-3 7 4"></a-entity>
+      <a-entity light="type: point; color: #ffbf68; intensity: 1.1; distance: 10" position="0 4 -2"></a-entity>
+      <a-entity light="type: point; color: #a5dfff; intensity: 0.7; distance: 9" position="-4 2 -2"></a-entity>
+      <a-entity light="type: point; color: #ffda9b; intensity: 0.7; distance: 9" position="4 2 -2"></a-entity>
+    <a-plane rotation="-90 0 0" width="18" height="18" position="0 0 0" material="color: #4c5a61; roughness: 0.42; metalness: 0.08"></a-plane>
+      <a-circle rotation="-90 0 0" position="0 0.015 -1.0" radius="4.0" material="color: #61727a; roughness: 0.65"></a-circle>
+    
+      <a-plane position="0 3.0 -4.7" width="13" height="7" material="color: #173448; roughness: 0.88"></a-plane>
+      <a-plane position="0 3.0 -4.64" width="10.5" height="5.6" material="color: #21485a; emissive: #102b3d; emissiveIntensity: 0.22"></a-plane>
+      <a-entity position="0 4.7 -4.45"><a-torus radius="2.2" radius-tubular="0.055" color="#d4a34b" material="emissive: #9a6122; emissiveIntensity: 0.45"></a-torus></a-entity>
+      <a-text value="TALLER DE LOS RECUERDOS" position="0 4.05 -4.38" align="center" width="7.8" color="#ffe2a2" font="mozillavr" letter-spacing="2"></a-text>
+      <a-text value="CALIDEZ · LUZ · ESPERANZA" position="0 2.63 -4.38" align="center" width="5.7" color="#b9e5f6" font="mozillavr" letter-spacing="1"></a-text>
+      <a-entity position="-4.5 2.2 -3.8"><a-cylinder radius="0.14" height="4.4" color="#76513a" material="roughness: 0.8"></a-cylinder><a-torus position="0 2.1 0" radius="0.26" radius-tubular="0.07" color="#d6a34a" material="emissive: #9c682d; emissiveIntensity: 0.5"></a-torus></a-entity>
+      <a-entity position="4.5 2.2 -3.8"><a-cylinder radius="0.14" height="4.4" color="#76513a" material="roughness: 0.8"></a-cylinder><a-torus position="0 2.1 0" radius="0.26" radius-tubular="0.07" color="#d6a34a" material="emissive: #9c682d; emissiveIntensity: 0.5"></a-torus></a-entity>
+      <a-entity position="-3.3 3.7 -4.4"><a-sphere radius="0.16" color="#b91c35" material="metalness: 0.6; roughness: 0.18"></a-sphere></a-entity>
+      <a-entity position="3.3 3.7 -4.4"><a-sphere radius="0.16" color="#e6b84f" material="metalness: 0.7; roughness: 0.18"></a-sphere></a-entity>
+      <a-entity position="0 0.02 0"><a-ring radius-inner="0.7" radius-outer="3.1" rotation="-90 0 0" material="color: #b58b4f; emissive: #553d24; emissiveIntensity: 0.32; side: double; transparent: true; opacity: 0.38"></a-ring></a-entity>
+        
+    <a-entity id="pedestales">
+      <a-entity position="-2.45 0  -1.65"><a-cylinder radius="0.72" height="0.43" position="0 0.215 0" material="color: #765237; metalness: 0.48; roughness: 0.35"></a-cylinder><a-cylinder radius="0.76" height="0.07" position="0 0.44 0" material="color: #dfb65f; metalness: 0.72; roughness: 0.24"></a-cylinder><a-torus radius="0.68" radius-tubular="0.018" position="0 0.49 0" rotation="90 0 0" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.45"></a-torus></a-entity>
+      <a-entity position="0 0 -1.65"><a-cylinder radius="0.72" height="0.43" position="0 0.215 0" material="color: #765237; metalness: 0.48; roughness: 0.35"></a-cylinder><a-cylinder radius="0.76" height="0.07" position="0 0.44 0" material="color: #dfb65f; metalness: 0.72; roughness: 0.24"></a-cylinder><a-torus radius="0.68" radius-tubular="0.018" position="0 0.49 0" rotation="90 0 0" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.45"></a-torus></a-entity>
+      <a-entity position="2.45 0 -1.65"><a-cylinder radius="0.72" height="0.43" position="0 0.215 0" material="color: #765237; metalness: 0.48; roughness: 0.35"></a-cylinder><a-cylinder radius="0.76" height="0.07" position="0 0.44 0" material="color: #dfb65f; metalness: 0.72; roughness: 0.24"></a-cylinder><a-torus radius="0.68" radius-tubular="0.018" position="0 0.49 0" rotation="90 0 0" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.45"></a-torus></a-entity>
+    </a-entity>
+    <a-entity id="piezas">      <a-entity id="pieza1" class="objeto-museo" data-objeto="OBJETO1" data-escala="0.78 0.78 0.78" position="-2.45 0.43 -1.65" scale="0.78 0.78 0.78" rotation="0 0 0">
+        <a-gltf-model src="#modelo1" position="0 0 0"></a-gltf-model>
+        <a-entity class="sonidoObjeto" sound="src: #sonido1; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
+        <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
+      </a-entity>
+      <a-entity id="pieza2" class="objeto-museo" data-objeto="OBJETO2" data-escala="0.92 0.92 0.92" position="0 0.43 -1.65" scale="0.92 0.92 0.92" rotation="0 0 0">
+        <a-gltf-model src="#modelo2" position="0 0 0"></a-gltf-model>
+        <a-entity class="sonidoObjeto" sound="src: #sonido2; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
+        <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
+      </a-entity>
+      <a-entity id="pieza3" class="objeto-museo" data-objeto="OBJETO3" data-escala="0.92 0.92 0.92" position="2.45 0.43 -1.65" scale="0.92 0.92 0.92" rotation="0 0 0">
+        <a-gltf-model src="#modelo3" position="0 0 0"></a-gltf-model>
+        <a-entity class="sonidoObjeto" sound="src: #sonido3; autoplay: false; positional: true; volume: 0.85; refDistance: 1.2; rolloffFactor: 1.15"></a-entity>
+        <a-torus position="0 0.05 0" rotation="90 0 0" radius="0.69" radius-tubular="0.012" material="color: #ffd98a; emissive: #ffd98a; emissiveIntensity: 0.35; transparent: true; opacity: 0.62"></a-torus>
+      </a-entity>
+    </a-entity>
+    <a-entity id="pantallaInformativa" position="0 2.95 -3.55">
+      <a-plane width="6.9" height="1.75" material="color: #17384a; transparent: true; opacity: 0.94; metalness: 0.18; roughness: 0.4"></a-plane>
+      <a-plane position="0 0 0.012" width="6.78" height="1.63" material="color: #245064; transparent: true; opacity: 0.76"></a-plane>
+      <a-text id="panelTitulo" value="SELECCIONA UN OBJETO" position="-3.08 0.48 0.03" align="left" width="6.1" color="#ffd98a" font="mozillavr" letter-spacing="1"></a-text>
+      <a-text id="panelTexto" value="Apunta a cualquiera de las tres piezas y activa el gatillo del control.
+Escucha su sonido y descubre su historia." position="-3.08 0.12 0.03" align="left" width="6.1" color="#f4f5fb" font="mozillavr" wrap-count="72"></a-text>
+      <a-text id="panelEstado" value="INICIA TU RECORRIDO" position="-3.08 -0.62 0.03" align="left" width="5.8" color="#ffd98a" font="mozillavr" letter-spacing="1"></a-text>
+    </a-entity>
+    <a-text id="contador" value="OBJETOS DESCUBIERTOS: 0/3" position="-3.65 4.05 -3.55" width="4.5" color="#ffd98a" font="mozillavr" letter-spacing="1"></a-text>
+    <a-entity id="panelFinal" visible="false" position="0 1.8 -0.45">
+      <a-plane width="3.3" height="1.5" material="color: #142333; transparent: true; opacity: 0.95"></a-plane>
+      <a-text value="COLECCION COMPLETADA" position="0 0.32 0.02" align="center" width="3.0" color="#ffd98a"></a-text>
+      <a-entity id="botonReiniciarVR" class="control-museo" position="0 -0.36 0.04"><a-plane width="1.85" height="0.34" color="#3a5264"></a-plane><a-text value="REINICIAR" position="0 0 0.02" align="center" width="2.2" color="#ffffff"></a-text></a-entity>
+    </a-entity>
+    <a-entity id="botonSilencioVR" class="control-museo" position="4.0 3.75 -2.2"><a-plane width="1.25" height="0.38" material="color: #263e50; transparent: true; opacity: 0.9"></a-plane><a-text id="textoSilencioVR" value="AUDIO: ON" position="0 0 0.02" align="center" width="1.8" color="#ffd98a"></a-text></a-entity>
+    <a-entity id="audioAmbiente" sound="src: #audioAmbienteArchivo; autoplay: false; loop: true; positional: false; volume: 0.24"></a-entity>
+    <a-entity id="particulas"></a-entity>
+    <a-entity id="rig" position="0 0 6.6">
+      <a-camera position="0 1.62 0" look-controls="pointerLockEnabled: false" wasd-controls="acceleration: 18" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .objeto-museo, .control-museo; far: 18; interval: 80"></a-camera>
+      <a-entity id="manoDerecha" laser-controls="hand: right" raycaster="objects: .objeto-museo, .control-museo; far: 18" line="color: #ffd98a; opacity: 0.85"></a-entity>
+      <a-entity id="manoIzquierda" laser-controls="hand: left" raycaster="objects: .objeto-museo, .control-museo; far: 18" line="color: #ffd98a; opacity: 0.65"></a-entity>
+    </a-entity>
+  </a-scene>
+  <script src="app.js"></script>
+</body>
+</html>
